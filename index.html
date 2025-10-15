@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel AI - Your Data, Made Simple and Safe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for a consistent monochrome theme */
+        :root {
+            --background: #0a0a0a;
+            --foreground: #141414;
+            --card-border: #2a2a2a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a1a1a1;
+            --accent: #ffffff;
+            --accent-hover: #cccccc;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* General Body Styling */
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            background-color: var(--accent);
+            color: var(--background);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-hover);
+            color: var(--background);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--text-secondary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 32px auto;
+            line-height: 1.6;
+        }
+        
+        .hero-cta {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--background);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            background-color: var(--accent-hover);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin: 0;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .feature-card {
+            background-color: var(--foreground);
+            border: 1px solid var(--card-border);
+            padding: 32px;
+            border-radius: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #555;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* How It Works Section */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            text-align: center;
+        }
+
+        .step .step-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border: 2px solid var(--card-border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            margin: 0 auto 24px auto;
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        /* Privacy Section */
+        .privacy-section {
+            text-align: center;
+            background-color: var(--foreground);
+            padding: 80px 24px;
+            border-radius: 12px;
+        }
+
+        .privacy-section .icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 24px auto;
+            color: var(--text-primary);
+        }
+        
+        .privacy-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        
+        .privacy-section p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            border-bottom: 1px solid var(--card-border);
+            padding: 24px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+        
+        /* Download CTA Section */
+        .cta-section {
+            background-color: var(--foreground);
+            text-align: center;
+            padding: 80px 24px;
+            border-radius: 12px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+        }
+        
+        .cta-section p {
+            color: var(--text-secondary);
+            margin: 0 auto 32px auto;
+            max-width: 500px;
+            font-size: 1.1rem;
+        }
+
+        .cta-note {
+            margin-top: 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .main-footer {
+            padding: 48px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .section-header h2, .cta-section h2 { font-size: 2rem; }
+            .steps-grid { grid-template-columns: 1fr; gap: 40px;}
+            .footer-content { flex-direction: column; gap: 16px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="#" class="logo">Sentinel AI</a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <a href="#download" class="nav-cta">Download App</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Your Data, Made <span class="highlight">Simple and Safe.</span></h1>
+                <p>Sentinel AI is a free desktop app that helps you clean, understand, and protect your data. Everything happens on your computer, so your information stays private.</p>
+                <a href="https://drive.google.com/drive/folders/1RKB3JQeBh7bq2ILoFP3vG6dgT-PNu-_Y" class="hero-cta">Download The App</a>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What Sentinel AI Does For You</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
+                        <h3>1. Open Any Data File</h3>
+                        <p>You can open common data files like CSV, Excel, and JSON. Just pick a file from your computer, and Sentinel AI will handle the rest without needing to convert it first.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>
+                        <h3>2. Clean Up Your Data Automatically</h3>
+                        <p>Our AI finds common problems in your data, such as empty cells, typos, or duplicate rows. It then suggests simple fixes you can approve with a click.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z" /></svg>
+                        <h3>3. Protect Private Information</h3>
+                        <p>The app automatically finds sensitive information like names and emails, then replaces them with realistic but fake data, so you can share your dataset safely.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>
+                        <h3>4. Understand Your Data with Charts</h3>
+                        <p>See what your data is telling you. Create simple bar and pie charts to visualize numbers and trends without needing complicated analysis tools.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v.958m12 0a2.25 2.25 0 0 1-2.25 2.25H4.5a2.25 2.25 0 0 1-2.25-2.25m13.5 0V9a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9v1.65" /></svg>
+                        <h3>5. Ask Questions in Plain English</h3>
+                        <p>Use the built-in chatbot to ask questions about your data, like "What is the average age?". You get quick answers without writing any code.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                        <h3>6. Save and Export Your Results</h3>
+                        <p>When you're done, export the cleaned data for your records, and save the safe, anonymized version to share with others.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                     <h2>Three Easy Steps</h2>
+                </div>
+                 <div class="steps-grid">
+                     <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Load Your File</h3>
+                        <p>Pick any data file from your computer.</p>
+                     </div>
+                     <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Protect & Clean</h3>
+                        <p>Use the tools to clean and hide private info.</p>
+                     </div>
+                     <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Analyze & Export</h3>
+                        <p>Explore your safe data and save the results.</p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <section id="privacy" class="section">
+            <div class="container">
+                <div class="privacy-section">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.97-2.122L7.5 15.25v-2.518A3 3 0 0 1 9 10.5h.5m.5 0a3 3 0 0 1 3 3v1.75m0 0v1.75m0 0a3 3 0 0 1 3-3h.5m.5 0a3 3 0 0 1 3-3h-.5m0 0a3 3 0 0 1-3-3V7.5m0 0a3 3 0 0 1-3 3h-1.5m-3 0a3 3 0 0 1-3-3V7.5m0 0a3 3 0 0 1 3-3h1.5m3 0a3 3 0 0 1 3 3h-1.5m0 0a3 3 0 0 1 3 3v2.25m0 0a3 3 0 0 1 3 3v1.75m0 0a3 3 0 0 1-3 3h-1.5m-3 0a3 3 0 0 1-3-3v-1.75m0 0a3 3 0 0 1-3-3v-2.25m0 0a3 3 0 0 1-3-3V7.5" /></svg>
+                    <h2>Privacy First. Always.</h2>
+                    <p>Sentinel AI operates 100% on your local machine. Your data is never uploaded to any server or cloud service. It never leaves your computer, giving you complete control and peace of mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">Is Sentinel AI really free?</div>
+                        <div class="faq-answer">Yes, Sentinel AI is completely free to download and use. It is a conceptual tool designed to demonstrate secure, local data handling.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What file types are supported?</div>
+                        <div class="faq-answer">The app supports a wide range of common data formats, including CSV, Excel (.xls, .xlsx), JSON, and more. The goal is to open your file directly without needing manual conversion.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">How does the app protect my data?</div>
+                        <div class="faq-answer">First, all processing is done locally on your computer. Second, the pseudonymization feature finds and replaces sensitive information with realistic but fake data, allowing you to work with the data's structure without exposing real private details.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What are the system requirements?</div>
+                        <div class="faq-answer">Sentinel AI is a desktop application designed to run on modern operating systems, including Windows, macOS, and Linux.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="section" style="border-bottom: none;">
+            <div class="container">
+                <div class="cta-section">
+                    <h2>Ready to Get Started?</h2>
+                    <p>Download Sentinel AI now to take control of your data with privacy and simplicity. No sign-up required.</p>
+                    <a href="#" class="hero-cta">Download for Desktop</a>
+                    <p class="cta-note">(Executable Coming Soon)</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p class="footer-copyright">&copy; 2025 Sentinel AI. A conceptual tool for secure data handling.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
